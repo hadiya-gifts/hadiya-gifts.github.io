@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>oauth</title>
+<style>body{font-family:monospace;padding:24px;background:#fff;color:#111}pre{white-space:pre-wrap;word-break:break-all;border:1px solid #ccc;padding:12px;background:#f7f7f7}</style></head>
+<body><h3>code</h3><pre id="out">none</pre>
+<script>
+var p=new URLSearchParams(location.search);
+var c=p.get('code')||'none';
+document.getElementById('out').textContent=c;
+</script></body></html>
