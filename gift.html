@@ -1,0 +1,679 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>هدية</title><style>
+@font-face{font-family:'AmiriApp';font-style:normal;font-weight:400;font-display:swap;src:url('https://hadiya-gifts.github.io/fonts/amiri-400.woff2') format('woff2')}
+@font-face{font-family:'AmiriApp';font-style:normal;font-weight:700;font-display:swap;src:url('https://hadiya-gifts.github.io/fonts/amiri-700.woff2') format('woff2')}
+</style><style>
+.g-root{--bg1:#fdf6f1;--bg2:#fbeae3;--paper:#fffcf9;--ink:#3e322c;--muted:#9b8579;--accent:#b64a43;--accent2:#9c3a34;--soft:#f8e6de;--line:#f0ded4;
+  position:relative;min-height:100vh;background:var(--bg1);color:var(--ink);
+  font-family:'AmiriApp','SF Arabic','Geeza Pro','Noto Naskh Arabic',serif;overflow-x:hidden}
+.g-root[data-theme="night"]{--bg1:#170f1b;--bg2:#2a1c31;--paper:rgba(255,255,255,.07);--ink:#f7ebe6;--muted:#c3a9b4;--accent:#e7908a;--accent2:#f0a8a2;--soft:rgba(255,255,255,.08);--line:rgba(255,255,255,.12)}
+.g-root[data-theme="cream"]{--bg1:#f7efe4;--bg2:#efe0cc;--paper:#fffdf8;--ink:#3b322a;--muted:#9c8b78;--accent:#8a6a4f;--accent2:#6f533c;--soft:#f0e2cf;--line:#e8d9c4}
+.g-bg{position:fixed;inset:0;background:radial-gradient(120% 60% at 100% 0%,var(--bg2) 0%,rgba(0,0,0,0) 60%),radial-gradient(90% 50% at 0% 100%,var(--bg2) 0%,rgba(0,0,0,0) 55%),var(--bg1);z-index:0;pointer-events:none}
+.g-hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.g-hearts i{position:absolute;bottom:-40px;width:14px;height:14px;background:var(--accent);opacity:.16;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.4 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z'/></svg>") center/contain no-repeat;
+  mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.4 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z'/></svg>") center/contain no-repeat;
+  animation:g-float linear infinite}
+@keyframes g-float{0%{transform:translateY(0) scale(.8);opacity:0}12%{opacity:.18}100%{transform:translateY(-112vh) scale(1.15);opacity:0}}
+.g-page{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:0 22px}
+.g-screen{display:flex;flex-direction:column;justify-content:center;min-height:640px;padding:64px 0}
+.g-kicker{text-align:center;font-size:13px;color:var(--muted);margin:0 0 24px}
+.g-h1{font-size:29px;line-height:1.45;text-align:center;margin:0 0 10px;font-weight:700}
+.g-p{margin:0;line-height:1.95;font-size:18px}
+.g-center{text-align:center}
+.g-heart-ico{width:26px;height:26px;fill:var(--accent);display:block;margin:0 auto 20px}
+.g-env{position:relative;width:230px;height:154px;margin:6px auto 32px;perspective:900px}
+.g-env-body{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,var(--soft),var(--bg2));box-shadow:0 18px 32px -20px rgba(90,50,40,.55)}
+.g-env-flap{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,var(--bg2),var(--soft));border-radius:10px 10px 0 0;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top center;transition:transform 1s cubic-bezier(.6,-.2,.3,1.4);z-index:4}
+.g-env-seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent),var(--accent2) 70%);display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 6px 14px -6px rgba(90,30,25,.7),inset 0 0 0 3px rgba(255,255,255,.16);transition:opacity .4s}
+.g-env-seal svg{width:24px;height:24px;fill:#fff2ee}
+.g-env.is-open .g-env-flap{transform:rotateX(-172deg)}
+.g-env.is-open .g-env-seal{opacity:0}
+.g-env-letter{position:absolute;left:15px;right:15px;top:24px;height:108px;background:var(--paper);border-radius:6px;z-index:3;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform 1s ease .1s}
+.g-env.is-open .g-env-letter{transform:translateY(-46px)}
+.g-env-line{display:block;height:7px;border-radius:4px;background:var(--line)}
+.g-env-line.s{width:60%}
+.g-lockform{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.g-input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-size:16px;text-align:center;outline:none}
+.g-btn{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 16px 26px -18px rgba(120,50,45,.85)}
+.g-hint{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+.g-hint.err{color:#c0392b}
+.g-shake{animation:g-shake .4s}
+@keyframes g-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.g-chip{display:block;width:fit-content;margin:0 auto 24px;padding:7px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:13px}
+.g-hero{width:100%;border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:0 24px 40px -30px rgba(90,50,40,.6)}
+.g-hero img{width:100%;display:block;max-height:52vh;object-fit:cover}
+.g-root[data-layout="photo"] .g-card{background:transparent;border:0;box-shadow:none;padding:0 4px}
+.g-root[data-layout="letter"] .g-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 22px;box-shadow:0 18px 30px -26px rgba(90,50,40,.55);position:relative}
+.g-root[data-layout="letter"] .g-card::before{content:'';position:absolute;inset:8px;border:1px dashed var(--line);border-radius:4px;pointer-events:none}
+.g-root[data-layout="letter"] .g-card .g-p{line-height:2.05;font-size:18px}
+.g-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:0 20px 40px -30px rgba(90,50,40,.6)}
+.g-clock{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:24px 0 16px}
+.g-unit{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:13px 4px 9px;text-align:center}
+.g-unit b{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:21px;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
+.g-unit span{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+.g-brow{display:flex;gap:11px;margin-bottom:16px;align-items:flex-start}
+.g-ava{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.g-ava svg{width:16px;height:16px;fill:var(--accent)}
+.g-bub{background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:15px 17px;flex:1;box-shadow:0 16px 30px -28px rgba(90,50,40,.6)}
+.g-bub p{font-size:17px}
+.g-bub time{display:block;margin-top:7px;font-size:12px;color:var(--muted)}
+.g-thumb{margin-top:11px;border-radius:12px;overflow:hidden;aspect-ratio:16/10;max-height:190px}
+.g-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g-shot{border-radius:16px;overflow:hidden;aspect-ratio:3/4}
+.g-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.g-notes{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+.g-nline{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line)}
+.g-nline:last-child{border-bottom:0}
+.g-nline svg{flex:0 0 13px;width:13px;height:13px;fill:var(--accent);margin-top:9px}
+.g-nline p{font-size:18px}
+.g-sign{font-size:13px;color:var(--muted);margin-top:20px;text-align:center}
+.g-reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.g-reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.g-hearts{display:none}.g-reveal{opacity:1;transform:none;transition:none}}
+
+
+/* ===== v2: backgrounds ===== */
+.g-root[data-theme="petals"]{--bg1:#fff3f6;--bg2:#ffe0e9;--paper:#fffdfd;--ink:#4a2b33;--muted:#a8818d;--accent:#d94a6a;--accent2:#b8385a;--soft:#ffe7ee;--line:#f8d8e2}
+.g-root[data-theme="hearts"]{--bg1:#fff6f4;--bg2:#ffdcd6;--paper:#fffdfc;--ink:#472a28;--muted:#a3827c;--accent:#e0503f;--accent2:#c03a2c;--soft:#ffe6e1;--line:#f7d6d0}
+.g-root[data-theme="beige"]{--bg1:#f6efe3;--bg2:#e9dcc6;--paper:#fffdf7;--ink:#3d342a;--muted:#9b8a74;--accent:#a97b4f;--accent2:#8a6239;--soft:#f0e5d2;--line:#e6d7c0}
+.g-deco{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.g-petal{position:absolute;top:-30px;width:16px;height:16px;background:var(--accent);opacity:.22;border-radius:60% 0 60% 0;animation:g-petal-fall linear infinite}
+@keyframes g-petal-fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.28}100%{transform:translateY(112vh) rotate(320deg);opacity:0}}
+.g-hfly{position:absolute;bottom:-40px;width:16px;height:16px;animation:g-float linear infinite;opacity:.2}
+.g-hfly svg{width:100%;height:100%;fill:var(--accent)}
+.g-heartbit{position:absolute;bottom:-40px;background:var(--accent);opacity:.16;border-radius:60% 0 60% 0;animation:g-float linear infinite}
+
+/* ===== v2: chat mode bubbles ===== */
+.g-root[data-style="chat"] .g-screen{gap:12px}
+.g-wa{display:flex;align-items:flex-end;gap:8px;margin:0 0 14px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.g-wa.in{opacity:1;transform:none}
+.g-wa.me{flex-direction:row-reverse}
+.g-bubble{position:relative;max-width:82%;background:var(--paper);border-radius:18px 18px 6px 18px;padding:12px 14px 22px;box-shadow:0 10px 24px -18px rgba(80,40,30,.75);border:1px solid var(--line)}
+.g-wa.them .g-bubble{border-radius:18px 18px 18px 6px}
+.g-root[data-theme="night"] .g-bubble{background:#241a2b;border-color:rgba(255,255,255,.08)}
+.g-root[data-style="chat"] .g-bubble::after{content:'';position:absolute;right:-6px;bottom:6px;width:12px;height:12px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.g-bubble p{margin:0;font-size:16.5px;line-height:1.85}
+.g-time{position:absolute;left:12px;bottom:5px;font-size:10.5px;color:var(--muted);font-family:system-ui,sans-serif;letter-spacing:.2px}
+.g-react{font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 7px;box-shadow:0 6px 14px -12px rgba(0,0,0,.5)}
+.g-tick{font-size:10px;color:#4fae6b;margin-inline-start:-4px}
+.g-bdate{display:block;margin-top:6px;font-size:12px;color:var(--muted);font-style:italic}
+.g-shot-in{margin-top:8px;border-radius:12px;overflow:hidden}
+.g-shot-in img{width:100%;display:block}
+.g-root[data-style="chat"] .g-kicker{text-align:center;font-size:12.5px;letter-spacing:.4px}
+
+/* ===== v2: story intro (dark chat) ===== */
+.g-story{position:fixed;top:0;left:0;right:0;width:100%;height:100vh;height:100dvh;min-height:100vh;flex:none;z-index:40;background:#0b141a;display:flex;flex-direction:column;color:#e9edef;font-family:'AmiriApp',system-ui,sans-serif}
+.g-story[hidden]{display:none}
+.g-story-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#1f2c33;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.g-story-head .g-av{width:34px;height:34px;border-radius:50%;background:#3b4a54;display:flex;align-items:center;justify-content:center}
+.g-story-head .g-av svg{width:16px;height:16px;fill:#e9edef}
+.g-story-head b{display:block;font-size:15px}
+.g-story-head span{font-size:11px;color:#8696a0}
+.g-story-body{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:8px;
+  background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.03) 0 2px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.03) 0 2px,transparent 2px);background-size:36px 36px}
+.g-story-body .g-wa{margin:0}
+.g-story-body .g-bubble{background:#005c4b;color:#e9edef;border:0;max-width:86%}
+.g-story-body .g-wa.them .g-bubble{background:#202c33}
+.g-story-body .g-time{color:rgba(233,237,239,.6)}
+.g-story-foot{padding:14px 16px 22px;background:#0b141a}
+.g-story-foot .g-btn{background:#00a884;box-shadow:none}
+
+/* ===== v2: voice note ===== */
+.g-voice{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;box-shadow:0 12px 26px -22px rgba(80,40,30,.9);margin-top:14px}
+.g-vplay{width:38px;height:38px;border-radius:50%;border:0;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#fff;font-size:13px;cursor:pointer;flex:none}
+.g-wave{flex:1;display:flex;align-items:center;gap:2px;height:26px}
+.g-wave i{width:2.5px;border-radius:2px;background:var(--accent);opacity:.45}
+.g-voice.on .g-wave i{animation:g-wave-pulse 1.1s ease-in-out infinite;opacity:.8}
+@keyframes g-wave-pulse{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}
+.g-vdur{font-size:11.5px;color:var(--muted);font-family:system-ui,sans-serif}
+
+/* ===== v2: photo deck ===== */
+.g-stack{position:relative;height:420px;margin:8px auto 6px;width:100%;max-width:330px}
+.g-deck-item{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;background:var(--paper);
+  box-shadow:0 26px 50px -30px rgba(60,30,25,.85),0 0 0 1px rgba(255,255,255,.5) inset;
+  transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .6s ease}
+.g-deck-item img{width:100%;height:100%;object-fit:cover;display:block}
+.g-deck-item.p0{transform:translateY(0) rotate(0) scale(1);z-index:4;opacity:1}
+.g-deck-item.p1{transform:translateY(12px) rotate(-3.2deg) scale(.955);z-index:3;opacity:.9;filter:saturate(.92)}
+.g-deck-item.p2{transform:translateY(24px) rotate(3deg) scale(.91);z-index:2;opacity:.75;filter:saturate(.85)}
+.g-deck-item.p3{transform:translateY(34px) rotate(-1.6deg) scale(.87);z-index:1;opacity:.55;filter:saturate(.8)}
+.g-dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.g-dots i{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.25}
+.g-dots i.on{opacity:.9;transform:scale(1.25)}
+
+/* ===== v2: music + replay ===== */
+.g-music{position:fixed;right:16px;bottom:18px;z-index:30;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--accent);font-size:18px;box-shadow:0 14px 30px -18px rgba(60,30,25,.9),0 0 0 1px var(--line);cursor:pointer}
+.g-music.on{animation:g-spin 6s linear infinite}
+@keyframes g-spin{to{transform:rotate(360deg)}}
+.g-again{margin-top:26px;background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none;width:auto;padding:12px 26px;font-size:15px}
+
+/* ===== occasions: deco kinds ===== */
+.g-root[data-font="sans"]{font-family:'SF Arabic','Geeza Pro',system-ui,-apple-system,'Segoe UI',sans-serif}
+.g-root[data-font="display"] .g-h1{letter-spacing:-.4px;font-weight:700}
+.g-root[data-font="display"] .g-kicker{letter-spacing:1.2px;text-transform:none}
+.g-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 2px var(--accent);opacity:.4;animation:g-tw ease-in-out infinite}
+@keyframes g-tw{0%,100%{opacity:.06;transform:scale(.55)}50%{opacity:.7;transform:scale(1.3)}}
+.g-rain{position:absolute;top:-70px;width:1.5px;height:64px;border-radius:2px;background:linear-gradient(180deg,transparent,var(--accent));animation:g-fall linear infinite}
+@keyframes g-fall{to{transform:translateY(114vh)}}
+.g-conf{position:absolute;top:-24px;width:7px;height:12px;border-radius:2px;opacity:.45;animation:g-conf-fall linear infinite}
+@keyframes g-conf-fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(114vh) rotate(540deg)}}
+.g-balloon{position:absolute;bottom:-100px;width:26px;height:34px;border-radius:50% 50% 46% 46%;opacity:.38;animation:g-float linear infinite}
+.g-balloon::after{content:'';position:absolute;left:50%;bottom:-15px;width:1px;height:15px;background:var(--ink);opacity:.25}
+</style><style>html,body{margin:0;background:#fdf6f1}</style></head><body><div id="root"></div><script>window.__DB__="https://hadiya-216cf-default-rtdb.europe-west1.firebasedatabase.app";window.__WA__="201092159716";</script><script>(function(){
+  var HP = "M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.4 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z";
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function heart(cls){ return '<svg class="'+(cls||'g-heart-ico')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+HP+'"/></svg>'; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function pad(n){ return n<10?'0'+n:''+n; }
+  function fmtDate(iso){
+    if(!iso) return '';
+    var p = String(iso).split('-');
+    if(p.length<3) return esc(iso);
+    return parseInt(p[2],10) + ' ' + (MONTHS[parseInt(p[1],10)-1]||'') + ' ' + p[0];
+  }
+  function stamp(i){
+    var t = 190 + i*2, h = Math.floor(t/60)%24, m = t%60, ap = h<12?'AM':'PM', hh = h%12; if(!hh) hh = 12;
+    return hh + ':' + pad(m) + ' ' + ap;
+  }
+  function waveBars(seed){
+    var s = '';
+    for(var i=0;i<26;i++){ s += '<i style="height:'+(5 + ((i*7 + (seed||0)*11) % 21))+'px"></i>'; }
+    return s;
+  }
+  function dur(sec){ sec = Math.max(0, Math.round(sec||0)); return Math.floor(sec/60) + ':' + pad(sec%60); }
+
+  /* ===== occasions: one object per occasion, add more without touching the renderer ===== */
+  var OCCASIONS = {
+    romantic: { name:'رومانسي', icon:'❤️', font:'serif', deco:'petals',
+      palette:{bg1:'#fff3f6',bg2:'#ffe0e9',paper:'#fffdfd',ink:'#4a2b33',muted:'#a8818d',accent:'#d94a6a',accent2:'#b8385a',soft:'#ffe7ee',line:'#f8d8e2'},
+      defaults:{ intro:'حبيت أعملك حاجة صغيرة، فيها شوية منّي وشوية منّك.', closing:'اتعملت مخصوص عشانك',
+        photosTitle:'شوفنا', timelineTitle:'بدايتنا', notesTitle:'كلام منّي ليك',
+        story:[{text:'جيتلك النهاردة',side:'me'},{text:'بس مش عشان حاجة',side:'me'},{text:'عشان بحبك',side:'me'}] } },
+    valentine: { name:'فالنتاين', icon:'🌹', font:'display', deco:'hearts',
+      palette:{bg1:'#fff0ee',bg2:'#ffd6d1',paper:'#fffdfc',ink:'#4a2222',muted:'#a97b7b',accent:'#d92b3f',accent2:'#a81c2f',soft:'#ffe1dd',line:'#f7cfc9'},
+      defaults:{ intro:'كل سنة وأنت الحب الوحيد اللي مش بيتغير.', closing:'كل عيد حب وأنت معايا',
+        photosTitle:'أحلى أيام', timelineTitle:'حكايتنا', notesTitle:'كلام قلبي',
+        story:[{text:'فاكر أول يوم؟',side:'me'},{text:'أكيد فاكره',side:'them'},{text:'من يومها وأنا بحبك أكتر',side:'me'}] } },
+    birthday: { name:'عيد ميلاد', icon:'🎂', font:'display', deco:'confetti',
+      palette:{bg1:'#fff8e8',bg2:'#ffe9c2',paper:'#fffdf6',ink:'#3f3320',muted:'#a08b62',accent:'#e08a1e',accent2:'#c26f0c',soft:'#fff1d4',line:'#f6e3bd'},
+      defaults:{ intro:'سنة حلوة يا أجمل اللي في الدنيا', closing:'كل سنة وأنت مبسوط',
+        photosTitle:'لمحات من سنينك', timelineTitle:'سنين حلوة', notesTitle:'أمنياتي ليك',
+        story:[{text:'كل سنة وأنت طيب',side:'me'},{text:'وعقبال مية سنة',side:'me'},{text:'وأنا معاك',side:'me'}] } },
+    sad: { name:'حزين', icon:'🌧️', font:'sans', deco:'rain',
+      palette:{bg1:'#eef1f4',bg2:'#dfe5ec',paper:'#fbfcfd',ink:'#2f3844',muted:'#8593a3',accent:'#5b7089',accent2:'#41556c',soft:'#e6ecf2',line:'#d7e0e9'},
+      defaults:{ intro:'فيه كلام كتير كان نفسي أقوله، ومقدرتش.', closing:'حتى لو بعيد، أنت في بالي',
+        photosTitle:'ذكريات', timelineTitle:'اللي فات', notesTitle:'كلام في قلبي',
+        story:[{text:'مش عارف أبدأ منين',side:'me'},{text:'خد وقتك',side:'them'},{text:'أنا محتاجك تفهمني',side:'me'}] } },
+    apology: { name:'اعتذار', icon:'🤍', font:'serif', deco:'sparkle',
+      palette:{bg1:'#f4f6f3',bg2:'#e6ebe4',paper:'#fdfefd',ink:'#2f3a33',muted:'#8b9a8d',accent:'#5f7d63',accent2:'#47614b',soft:'#eaf0e8',line:'#dbe4da'},
+      defaults:{ intro:'غلطت، وعارف، ومش جاي أبرّر — جاي أعتذر.', closing:'سامحني، وأنا هصلّح',
+        photosTitle:'أيام حلوة', timelineTitle:'اللي بينا', notesTitle:'كلام من قلبي',
+        story:[{text:'أنا آسف',side:'me'},{text:'مش عايز حد غيرك',side:'me'},{text:'قولّي أعمل إيه',side:'me'}] } },
+    wedding: { name:'خطوبة / فرح', icon:'💍', font:'serif', deco:'sparkle',
+      palette:{bg1:'#fdfaf1',bg2:'#f4e9d2',paper:'#fffefb',ink:'#3a3327',muted:'#a0906f',accent:'#b08a3e',accent2:'#8c6a26',soft:'#f7efdc',line:'#ece0c6'},
+      defaults:{ intro:'من أول يوم قابلتك وأنا عارف إن الحكاية دي هتكمل.', closing:'وتبدأ الحكاية',
+        photosTitle:'لحظاتنا', timelineTitle:'من أول يوم', notesTitle:'وعد منّي',
+        story:[{text:'وافقت؟',side:'me'},{text:'أيوه',side:'them'},{text:'يبقى نبدأ',side:'me'}] } },
+    graduation: { name:'تخرّج', icon:'🎓', font:'sans', deco:'confetti',
+      palette:{bg1:'#f2f5fb',bg2:'#dfe6f5',paper:'#ffffff',ink:'#1f2a44',muted:'#7d8aa5',accent:'#27406e',accent2:'#16294a',soft:'#e8eef9',line:'#d6e0f0'},
+      defaults:{ intro:'التعب كله اتترجم في لحظة واحدة، ومبروك عليك.', closing:'مبروك التخرّج',
+        photosTitle:'المشوار', timelineTitle:'محطات', notesTitle:'كلمة منّي',
+        story:[{text:'خلّصت!',side:'them'},{text:'مبروك عليك',side:'me'},{text:'وأنا أول واحد فخور بيك',side:'me'}] } },
+    friends: { name:'صحاب', icon:'🤝', font:'sans', deco:'balloons',
+      palette:{bg1:'#f2fbfa',bg2:'#d9f2ef',paper:'#ffffff',ink:'#22383a',muted:'#7d9c9c',accent:'#12988a',accent2:'#0b7a6f',soft:'#e2f6f3',line:'#cfeeea'},
+      defaults:{ intro:'الصحاب اللي زيك مش بيتكرروا.', closing:'دايمًا مع بعض',
+        photosTitle:'قعداتنا', timelineTitle:'مواقف', notesTitle:'كلام بينا',
+        story:[{text:'فاكر اليوم ده؟',side:'me'},{text:'أكيد فاكره',side:'them'},{text:'أحلى أيام والله',side:'me'}] } },
+    mother: { name:'عيد الأم', icon:'🌷', font:'serif', deco:'petals',
+      palette:{bg1:'#fffaf4',bg2:'#fdeada',paper:'#fffefb',ink:'#42332a',muted:'#a68d7c',accent:'#c96a8a',accent2:'#a94f6c',soft:'#fdeee2',line:'#f3ddca'},
+      defaults:{ intro:'يا ست الكل، كل حاجة حلوة فيّا جاية منك.', closing:'كل سنة وأنت بخير يا أمي',
+        photosTitle:'صورك', timelineTitle:'سنينك معانا', notesTitle:'كلام ليكي',
+        story:[{text:'يا أمي',side:'me'},{text:'كل سنة وأنت طيبة',side:'me'},{text:'وأنا مش هعرف أوفيكي حقك',side:'me'}] } },
+    thanks: { name:'شكر', icon:'🙏', font:'sans', deco:'sparkle',
+      palette:{bg1:'#f7f4ec',bg2:'#ece5d5',paper:'#fffdf8',ink:'#3b352a',muted:'#9c8f78',accent:'#7d8a4f',accent2:'#64703c',soft:'#f0ead9',line:'#e2d8c2'},
+      defaults:{ intro:'مش هعرف أرد جميلك، بس على الأقل أقولك شكرًا.', closing:'شكرًا من قلبي',
+        photosTitle:'لحظات', timelineTitle:'اللي عملته', notesTitle:'امتنان',
+        story:[{text:'كنت جنبي',side:'me'},{text:'وما سبتنيش',side:'me'},{text:'مش هنسى',side:'me'}] } },
+    anniversary: { name:'عيد زواج', icon:'💐', font:'serif', deco:'hearts',
+      palette:{bg1:'#fdf4f3',bg2:'#f3d9d6',paper:'#fffdfc',ink:'#3f2a2a',muted:'#9e8080',accent:'#b8524f',accent2:'#963d3a',soft:'#f8e3e0',line:'#eed3cf'},
+      defaults:{ intro:'سنة ورا سنة، وكل سنة أحبك أكتر.', closing:'كل سنة وإحنا مع بعض',
+        photosTitle:'سنيننا', timelineTitle:'ذكرياتنا', notesTitle:'كلمة ليك',
+        story:[{text:'فاكر يوم فرحنا؟',side:'me'},{text:'طبعًا',side:'them'},{text:'وأنا لسه بحبك زي اليوم ده',side:'me'}] } },
+    newbaby: { name:'مولود جديد', icon:'🍼', font:'sans', deco:'balloons',
+      palette:{bg1:'#f6fbfa',bg2:'#dff1ee',paper:'#ffffff',ink:'#26383a',muted:'#7f9b9d',accent:'#3f9a92',accent2:'#2c7a73',soft:'#e6f5f2',line:'#d3ebe7'},
+      defaults:{ intro:'ألف مبروك، نور الدنيا كلها.', closing:'مبروك المولود',
+        photosTitle:'أول لحظات', timelineTitle:'الحكاية بدأت', notesTitle:'دعواتنا',
+        story:[{text:'مبروك!',side:'me'},{text:'ربنا يخليه ليكم',side:'me'},{text:'عقبال ما يكبر ويشوف الهدية',side:'me'}] } },
+    eid: { name:'عيد', icon:'🌙', font:'display', deco:'sparkle',
+      palette:{bg1:'#f7faf3',bg2:'#e6efd8',paper:'#fffef9',ink:'#2f3a25',muted:'#8a9a72',accent:'#5f8a3d',accent2:'#476b2b',soft:'#eef5e4',line:'#dde9cb'},
+      defaults:{ intro:'كل عيد وأنت الفرحة اللي في البيت.', closing:'عيد سعيد',
+        photosTitle:'لمة العيد', timelineTitle:'أعيادنا', notesTitle:'كل عام وأنت بخير',
+        story:[{text:'كل عيد وأنت بخير',side:'me'},{text:'وأنت بخير يا غالي',side:'them'},{text:'يا رب تكون أعيادك كلها فرح',side:'me'}] } },
+    farewell: { name:'وداع', icon:'✈️', font:'serif', deco:'sparkle',
+      palette:{bg1:'#f5f2f8',bg2:'#e3dcef',paper:'#fefdff',ink:'#2f2a3d',muted:'#8c85a0',accent:'#6b5f95',accent2:'#514577',soft:'#ede8f6',line:'#ddd5ec'},
+      defaults:{ intro:'مش وداع، ده مشوار وانت معايا فيه.', closing:'سالك بالسلامة',
+        photosTitle:'أيامنا', timelineTitle:'اللي عشناها', notesTitle:'كلام قبل السفر',
+        story:[{text:'مسافر؟',side:'them'},{text:'أيوه، بس راجع',side:'me'},{text:'وخد الهدية معاك',side:'me'}] } },
+  };
+  window.OCCASIONS = OCCASIONS;
+
+  function render(root, gift, opts){
+    opts = opts || {};
+    var g = gift || {};
+    var mode = 'classic';   /* شكل الشات اتشال — كل الهدايا كلاسيك */
+    var occ = (g.occasion && OCCASIONS[g.occasion]) ? OCCASIONS[g.occasion] : null;
+    var od = occ ? occ.defaults : {};
+    var bg = g.bg || (occ ? occ.deco : (g.theme || 'blush'));
+    var occVars = '';
+    var occFont = '';
+    if(occ){
+      var pl = occ.palette;
+      occVars = '--bg1:'+pl.bg1+';--bg2:'+pl.bg2+';--paper:'+pl.paper+';--ink:'+pl.ink+';--muted:'+pl.muted+';--accent:'+pl.accent+';--accent2:'+pl.accent2+';--soft:'+pl.soft+';--line:'+pl.line+';';
+      occFont = occ.font || 'serif';
+    }
+    var memories = (g.memories||[]).filter(function(m){ return (m.text||'').trim(); });
+    var gallery = (g.gallery||[]).filter(Boolean);
+    var notes = (g.notes||[]).filter(function(n){ return (n||'').trim(); });
+    var story = (g.story||[]).filter(function(s){ return (s.text||'').trim(); });
+    if(!story.length && od.story) story = od.story.slice();
+    var tPhotos = (g.photosTitle||'').trim() || od.photosTitle || 'صورنا';
+    var tTime = (g.timelineTitle||'').trim() || od.timelineTitle || 'حكايتنا';
+    var EN = (g && g.lang === 'en');
+    var T = EN
+      ? { dir:'ltr', kicker:'Just for you',
+          h1:(g.to ? (g.to + ', there is something waiting for you') : 'There is something waiting for you'),
+          lockHint:'Enter the password you received', pwPh:'Password', unlock:'Open the gift',
+          story:'Our story', again:'Read it again', wrong:'Wrong password, try again', from:'from ' }
+      : { dir:'rtl', kicker:'لِيك وحدك',
+          h1:(g.to ? (g.to + '، فيه حاجة مستنياك') : 'فيه حاجة مستنياك'),
+          lockHint:'اكتب كلمة السر اللي وصلك', pwPh:'كلمة السر', unlock:'افتح الهدية',
+          story:'حكايتنا', again:'اقرأها تاني', wrong:'كلمة السر مش صح، جرّب تاني', from:'من ' };
+    var tNotes = (g.notesTitle||'').trim() || od.notesTitle || 'كلام منّي ليك';
+
+    var deco = '';
+    if(bg === 'petals'){
+      for(var i=0;i<14;i++) deco += '<span class="g-petal" style="left:'+(3+i*7)+'%;animation-duration:'+(9+(i%5)*2.6)+'s;animation-delay:'+(-i*1.3)+'s"></span>';
+    } else if(bg === 'hearts'){
+      for(var j=0;j<12;j++) deco += '<span class="g-hfly" style="left:'+(4+j*8)+'%;animation-duration:'+(11+(j%4)*3)+'s;animation-delay:'+(-j*1.6)+'s"><svg viewBox="0 0 24 24"><path d="'+HP+'"/></svg></span>';
+    } else if(bg === 'sparkle'){
+      for(var sp=0;sp<18;sp++) deco += '<span class="g-spark" style="left:'+(3+sp*5.3)+'%;top:'+(6+((sp*37)%80))+'%;animation-duration:'+(2.6+(sp%5)*.9)+'s;animation-delay:'+(-sp*.45)+'s"></span>';
+    } else if(bg === 'rain'){
+      for(var rn=0;rn<22;rn++) deco += '<span class="g-rain" style="left:'+(2+rn*4.4)+'%;animation-duration:'+(1.5+(rn%6)*.35)+'s;animation-delay:'+(-rn*.28)+'s;opacity:'+(0.1+(rn%4)*0.05)+'"></span>';
+    } else if(bg === 'confetti'){
+      var ccol = ['#e08a1e','#d94a6a','#27406e','#12988a','#b08a3e'];
+      for(var cf=0;cf<26;cf++) deco += '<span class="g-conf" style="left:'+(2+cf*3.7)+'%;background:'+ccol[cf%5]+';animation-duration:'+(5+(cf%7)*1.1)+'s;animation-delay:'+(-cf*.42)+'s;transform:rotate('+(cf*23)+'deg)"></span>';
+    } else if(bg === 'balloons'){
+      for(var bl=0;bl<9;bl++) deco += '<span class="g-balloon" style="left:'+(5+bl*10.5)+'%;animation-duration:'+(13+(bl%4)*3)+'s;animation-delay:'+(-bl*1.9)+'s;background:'+(['#12988a','#e08a1e','#d94a6a','#27406e'][bl%4])+'"></span>';
+    } else {
+      for(var k=0;k<9;k++) deco += '<i class="g-heartbit" style="left:'+(6+k*10)+'%;animation-duration:'+(13+(k%5)*3)+'s;animation-delay:'+(-k*1.7)+'s;width:'+(10+(k%4)*5)+'px;height:'+(10+(k%4)*5)+'px"></i>';
+    }
+
+    var content = ''
+      + '<section class="g-screen g-center">'
+      +   (g.layout==='photo' && (g.gallery||[]).length ? '<div class="g-hero g-reveal"><img src="'+g.gallery[0]+'" alt=""></div>' : '')
+      +   (g.startDate ? '<span class="g-chip">'+fmtDate(g.startDate)+'</span>' : '')
+      +   heart()
+      +   (mode === 'chat'
+            ? '<div class="g-wa me g-reveal"><div class="g-bubble"><p>'+esc(g.intro||od.intro||'حبيت أعملك حاجة صغيرة، فيها شوية منّي وشوية منّك.')+'</p><span class="g-time">'+stamp(0)+'</span></div><span class="g-react">❤️</span></div>'
+            : '<div class="g-card g-reveal"><p class="g-p" style="font-size:19px">'+esc(g.intro||od.intro||'حبيت أعملك حاجة صغيرة، فيها شوية منّي وشوية منّك.')+'</p></div>')
+      +   (g.audio ? voiceBubble(g.audio, 0) : '')
+      + '</section>'
+      + (story.length ? '<section class="g-screen"><p class="g-kicker">'+T.story+'</p><div class="g-notes g-reveal">'
+          + story.map(function(x){ return '<div class="g-nline">'+heart('')+'<p>'+esc(typeof x === 'string' ? x : ((x && x.text) || ''))+'</p></div>'; }).join('')
+          + '</div></section>' : '')
+      + (g.startDate ? '<section class="g-screen g-center"><p class="g-kicker">إحنا مع بعض من</p><h1 class="g-h1">'+fmtDate(g.startDate)+'</h1>'
+          + '<div class="g-clock"><div class="g-unit"><b id="g-d">0</b><span>يوم</span></div><div class="g-unit"><b id="g-h">00</b><span>ساعة</span></div><div class="g-unit"><b id="g-m">00</b><span>دقيقة</span></div><div class="g-unit"><b id="g-s">00</b><span>ثانية</span></div></div>'
+          + '<p class="g-p g-center" style="color:var(--muted);font-size:16px">كل ثانية بعدك والثانية واحدة</p></section>' : '')
+      + (memories.length ? '<section class="g-screen"><p class="g-kicker">'+esc(tTime)+'</p>'
+          + memories.map(function(m,i){
+              if(mode === 'chat'){
+                return '<div class="g-wa me g-reveal"><div class="g-bubble"><p>'+esc(m.text)+'</p>'
+                  + (m.photo ? '<div class="g-shot-in"><img src="'+m.photo+'" alt=""></div>' : '')
+                  + (m.date ? '<em class="g-bdate">'+fmtDate(m.date)+'</em>' : '')
+                  + '<span class="g-time">'+stamp(i+1)+'</span></div><span class="g-react">❤️</span></div>';
+              }
+              return '<div class="g-brow g-reveal"><div class="g-ava">'+heart('')+'</div><div class="g-bub"><p>'+esc(m.text)+'</p>'
+                + (m.date ? '<time>'+fmtDate(m.date)+'</time>' : '')
+                + (m.photo ? '<div class="g-thumb"><img src="'+m.photo+'" alt=""></div>' : '')
+                + '</div></div>';
+            }).join('') + '</section>' : '')
+      + (gallery.length ? '<section class="g-screen"><p class="g-kicker">'+esc(tPhotos)+'</p>'
+          + '<div class="g-stack g-reveal">' + gallery.slice(0,8).map(function(src,i){
+              return '<figure class="g-deck-item" data-i="'+i+'"><img src="'+src+'" alt=""></figure>';
+            }).join('') + '</div>'
+          + (gallery.length > 1 ? '<div class="g-dots">'+gallery.slice(0,8).map(function(_,i){ return '<i'+(i===0?' class="on"':'')+'></i>'; }).join('')+'</div>' : '')
+          + '</section>' : '')
+      + (notes.length ? '<section class="g-screen"><p class="g-kicker">'+esc(tNotes)+'</p>'
+          + (mode === 'chat'
+              ? notes.map(function(n,i){ return '<div class="g-wa me g-reveal"><div class="g-bubble"><p>'+esc(n)+'</p><span class="g-time">'+stamp(i+6)+'</span></div><span class="g-react">❤️</span></div>'; }).join('')
+              : '<div class="g-notes g-reveal">' + notes.map(function(n){ return '<div class="g-nline">'+heart('')+'<p>'+esc(n)+'</p></div>'; }).join('') + '</div>')
+          + '</section>' : '')
+      + '<section class="g-screen g-center">'+heart()
+      +   '<h1 class="g-h1">'+esc(g.closing||od.closing||'اتعملت مخصوص عشانك')+'</h1>'
+      +   '<p class="g-sign">'+(g.from ? 'من '+esc(g.from) : '')+'</p>'
+      +   '<button class="g-btn ghost g-again" id="g-again" type="button">'+T.again+'</button>'
+      + '</section>';
+
+    var html = ''
+      + '<div class="g-root" data-theme="'+esc(bg)+'" data-style="'+mode+'" data-layout="'+esc(g.layout||'card')+'" dir="'+T.dir+'"'+(occ?' data-occ="'+esc(g.occasion)+'" data-font="'+occFont+'" style="'+occVars+'"':'')+'>'
+      +   '<div class="g-bg"></div><div class="g-deco">'+deco+'</div>'
+      +   '<div class="g-lock"><div class="g-page"><div class="g-screen g-center">'
+      +     '<p class="g-kicker">'+T.kicker+'</p>'
+      +     '<div class="g-env"><div class="g-env-body"></div>'
+      +       '<div class="g-env-letter"><span class="g-env-line"></span><span class="g-env-line s"></span><span class="g-env-line"></span></div>'
+      +       '<div class="g-env-flap"></div><div class="g-env-seal">'+heart('')+'</div></div>'
+      +     '<h1 class="g-h1">'+esc(T.h1)+'</h1>'
+      +     '<p class="g-p g-center" style="color:var(--muted);font-size:16px">'+T.lockHint+'</p>'
+      +     '<div class="g-lockform"><input class="g-input" type="text" id="g-pw" placeholder="'+T.pwPh+'" autocomplete="off"><button class="g-btn" id="g-unlock" type="button">'+T.unlock+'</button></div>'
+      +     '<p class="g-hint" id="g-hint">'+T.from+(esc(g.from)||(EN?'someone who loves you':'حد بيحبك'))+'</p>'
+      +   '</div></div></div>'
+      +   '<div class="g-content" hidden><div class="g-page">'+content+'</div></div>'
+      +   (g.music ? '<button class="g-music" id="g-music" type="button" aria-label="موسيقى">♪</button><audio id="g-song" loop preload="metadata" src="'+g.music+'"></audio>' : '')
+      + '</div>';
+
+    root.innerHTML = html;
+
+    var rootEl = root.querySelector('.g-root');
+    var lockEl = root.querySelector('.g-lock');
+    var contentEl = root.querySelector('.g-content');
+    var storyEl = root.querySelector('#g-story');
+    var env = root.querySelector('.g-env');
+    var pw = root.querySelector('#g-pw');
+    var hint = root.querySelector('#g-hint');
+    var timers = [];
+
+    function voiceBubble(src, seed){
+      return '<div class="g-voice g-reveal"><button class="g-vplay" type="button" aria-label="تشغيل">▶</button>'
+        + '<span class="g-wave">'+waveBars(seed)+'</span><span class="g-vdur">0:00</span>'
+        + '<audio preload="metadata" src="'+src+'"></audio></div>';
+    }
+    /* voiceBubble is used above before definition at runtime? it is a function declaration inside render, hoisted */
+
+    function reveal(){
+      var els = root.querySelectorAll('.g-reveal');
+      if(!('IntersectionObserver' in window)){ Array.prototype.forEach.call(els,function(e){e.classList.add('in');}); return; }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+      },{threshold:.12});
+      Array.prototype.forEach.call(els,function(e){ io.observe(e); });
+    }
+
+    function startClock(){
+      if(!g.startDate) return;
+      var start = new Date(g.startDate+'T00:00:00');
+      function tick(){
+        var total = Math.max(0, Math.floor((Date.now() - start.getTime())/1000));
+        var d = root.querySelector('#g-d'), h = root.querySelector('#g-h'), m = root.querySelector('#g-m'), s = root.querySelector('#g-s');
+        if(!d) return;
+        d.textContent = Math.floor(total/86400);
+        h.textContent = pad(Math.floor(total%86400/3600));
+        m.textContent = pad(Math.floor(total%3600/60));
+        s.textContent = pad(total%60);
+      }
+      tick(); setInterval(tick,1000);
+    }
+
+    function wireVoice(){
+      Array.prototype.forEach.call(root.querySelectorAll('.g-voice'), function(v){
+        var a = v.querySelector('audio'), b = v.querySelector('.g-vplay'), d = v.querySelector('.g-vdur');
+        if(!a || !b) return;
+        a.addEventListener('loadedmetadata', function(){ if(isFinite(a.duration)) d.textContent = dur(a.duration); });
+        b.addEventListener('click', function(){
+          if(a.paused){ Array.prototype.forEach.call(root.querySelectorAll('audio'), function(o){ if(o!==a) o.pause(); }); a.play(); b.textContent = '❚❚'; v.classList.add('on'); }
+          else { a.pause(); b.textContent = '▶'; v.classList.remove('on'); }
+        });
+        a.addEventListener('ended', function(){ b.textContent = '▶'; v.classList.remove('on'); });
+      });
+    }
+
+    function wireStack(){
+      var stack = root.querySelector('.g-stack');
+      if(!stack) return;
+      var items = Array.prototype.slice.call(stack.querySelectorAll('.g-deck-item'));
+      var dots = root.querySelectorAll('.g-dots i');
+      if(items.length < 2) return;
+      var at = 0;
+      function paint(){
+        items.forEach(function(it, i){
+          var pos = (i - at + items.length) % items.length;
+          it.className = 'g-deck-item p' + Math.min(pos, 3);
+        });
+        Array.prototype.forEach.call(dots, function(d, i){ d.className = i === at ? 'on' : ''; });
+      }
+      paint();
+      var timer = setInterval(function(){ at = (at + 1) % items.length; paint(); }, 3200);
+      stack.addEventListener('click', function(){ at = (at + 1) % items.length; paint(); });
+      timers.push(timer);
+    }
+
+    function wireMusic(){
+      var btn = root.querySelector('#g-music'), song = root.querySelector('#g-song');
+      if(!btn || !song) return;
+      btn.addEventListener('click', function(){
+        if(song.paused){ song.play(); btn.classList.add('on'); }
+        else { song.pause(); btn.classList.remove('on'); }
+      });
+    }
+
+    function unlock(){
+      if(storyEl) storyEl.hidden = true;
+      lockEl.style.display = 'none';
+      lockEl.hidden = true;
+      contentEl.hidden = false;
+      reveal(); startClock(); wireVoice(); wireStack(); wireMusic();
+      var song = root.querySelector('#g-song');
+      if(song){ try { song.play(); root.querySelector('#g-music').classList.add('on'); } catch(e){} }
+      window.scrollTo(0,0);
+    }
+
+    function attempt(){
+      var v = (pw.value||'').trim().toLowerCase();
+      var want = String(g.password||'love').trim().toLowerCase();
+      if(v === want){
+        env.classList.add('is-open');
+        setTimeout(unlock, 950);
+      } else {
+        hint.textContent = T.wrong;
+        hint.classList.add('err');
+        root.querySelector('.g-lockform').classList.add('g-shake');
+        setTimeout(function(){ root.querySelector('.g-lockform').classList.remove('g-shake'); }, 420);
+      }
+    }
+
+    function playStory(onDone){
+      var body = root.querySelector('#g-story-body');
+      if(!body){ if(onDone) onDone(); return; }   /* الشات اتشال */
+      var i = 0;
+      function next(){
+        if(i >= story.length){ if(onDone) onDone(); return; }
+        var s = story[i];
+        var mine = (s.side === 'them') ? false : true;
+        var el = document.createElement('div');
+        el.className = 'g-wa ' + (mine ? 'me' : 'them') + ' in';
+        el.innerHTML = '<div class="g-bubble"><p>'+esc(s.text)+'</p><span class="g-time">'+(s.time||stamp(i))+'</span></div>'
+          + (mine ? '<span class="g-tick">✓✓</span>' : '');
+        body.appendChild(el);
+        body.scrollTop = body.scrollHeight;
+        i++;
+        timers.push(setTimeout(next, 1100));
+      }
+      next();
+      var skipBtn = root.querySelector('#g-story-skip');
+      if(skipBtn) skipBtn.addEventListener('click', function(){
+        timers.forEach(clearTimeout);
+        if(storyEl) storyEl.hidden = true;
+        if(onDone){ onDone(); return; }
+        lockEl.hidden = false;
+        lockEl.style.display = '';
+        try { pw.focus(); } catch(e){}
+      });
+      if(storyEl) storyEl.addEventListener('click', function(e){ if(e.target === storyEl){ /* tap background skips */ } });
+    }
+
+    root.querySelector('#g-again') && root.querySelector('#g-again').addEventListener('click', function(){
+      timers.forEach(function(t){ clearTimeout(t); clearInterval(t); });
+      render(root, gift, {});
+    });
+
+    if(opts.skipLock){
+      if(story.length && !opts.skipStory){ playStory(function(){ unlock(); }); }
+      else { unlock(); }
+    }
+    else {
+      root.querySelector('#g-unlock').addEventListener('click', attempt);
+      pw.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); attempt(); } });
+      if(story.length && !opts.skipStory){ playStory(); }
+      else if(story.length){ lockEl.hidden = false; lockEl.style.display = ''; if(storyEl) storyEl.hidden = true; }
+      if(opts.focusPassword !== false){ setTimeout(function(){ try{ pw.focus(); }catch(e){} }, 300); }
+    }
+  }
+
+  window.GiftPage = { render: render };
+})();
+</script><script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var GID = q.get('g') || (location.pathname.match(/\/g\/([^\/?#]+)/)||[])[1] || '', DB = window.__DB__;
+  var root = document.getElementById('root'), G = null;
+  function fail(t){ root.innerHTML = '<div style="padding:48px 22px;text-align:center;font-family:system-ui,sans-serif;color:#8a6a5a;font-size:16px">' + t + '</div>'; }
+  function toast(t){
+    var d = document.createElement('div');
+    d.textContent = t;
+    d.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#3e322c;color:#fff;padding:10px 16px;border-radius:999px;font:14px system-ui,sans-serif;z-index:99999;opacity:.95';
+    document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 1800);
+  }
+  var WA = window.__WA__ || '';
+  var orderBtn = null;
+  function draw(){
+    GiftPage.render(root, G, {});
+    addOrderButton();
+  }
+  function addOrderButton(){
+    if (orderBtn) return;
+    var b = document.createElement('button');
+    b.textContent = 'اطلب واحدة زي دي';
+    b.style.cssText = 'position:fixed;bottom:18px;right:14px;z-index:9998;background:#c0475f;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:600 14px system-ui,-apple-system,sans-serif;box-shadow:0 8px 20px rgba(180,70,90,.3)';
+    b.onclick = openOrder;
+    document.body.appendChild(b);
+    orderBtn = b;
+  }
+  var PAY = null;
+  function loadPay(){
+    if (PAY) return Promise.resolve(PAY);
+    return fetch(DB + '/public/config/pay.json').then(function(r){ return r.json(); }).then(function(p){
+      p = p || {};
+      PAY = { vodafone: p.vodafone || WA, instapay: p.instapay || WA, paypal: p.paypal || '' };
+      return PAY;
+    }).catch(function(){ PAY = { vodafone: WA, instapay: WA, paypal: '' }; return PAY; });
+  }
+  function openOrder(){
+    if (document.getElementById('ord-ov')) return;
+    loadPay().then(function(pay){ buildOrder(pay); });
+  }
+  function buildOrder(pay){
+    var paySel = 'vodafone';
+    var ov = document.createElement('div');
+    ov.id = 'ord-ov';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(20,10,14,.45);z-index:99999;display:flex;align-items:flex-end;justify-content:center';
+    var box = document.createElement('div');
+    box.style.cssText = 'background:#fffdfd;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;font:15px system-ui,-apple-system,sans-serif;color:#3e322c';
+    var occName = ((window.OCCASIONS && window.OCCASIONS[G.occasion]) || {}).name || G.occasion || '';
+    function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function fld(id,label,val){
+      return '<div style="margin-bottom:10px"><div style="font-size:13px;color:#8a6a5a;margin-bottom:4px">' + label + '</div>'
+        + '<input id="' + id + '" value="' + esc(val) + '" style="width:100%;box-sizing:border-box;border:1px solid #eddcd8;border-radius:12px;padding:11px;font:15px system-ui;background:#fff"></div>';
+    }
+    function payRow(key, label, value){
+      if(!value) return '';
+      return '<div data-pay="' + key + '" style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid ' + (key === paySel ? '#c0475f' : '#eddcd8') + ';background:' + (key === paySel ? '#fdeef1' : '#fff') + ';border-radius:12px;padding:11px;margin-bottom:8px;cursor:pointer">'
+        + '<div><b style="font-size:14px">' + label + '</b><div dir="ltr" style="font-size:13px;color:#8a6a5a;text-align:left">' + esc(value) + '</div></div>'
+        + '<button data-copy="' + esc(value) + '" style="border:0;background:#f4e7e9;border-radius:10px;padding:7px 10px;font:600 12px system-ui">انسخ</button></div>';
+    }
+    box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
+      + '<b style="font-size:17px">اطلب هدية زي دي</b><button id="ord-x" style="border:0;background:#f4e7e9;width:30px;height:30px;border-radius:50%;font-size:16px">×</button></div>'
+      + '<div style="font-size:13px;color:#8a6a5a;margin-bottom:12px">التصميم: ' + esc(occName) + ' — بنفس الشكل والروح، وبكلامك انت.</div>'
+      + fld('ord-name','اسمك','')
+      + fld('ord-phone','رقمك (واتساب)','')
+      + fld('ord-note','عايز ايه بالظبط؟ (اسم اللي الهدية ليه، مناسبتها، أي تفاصيل)','')
+      + fld('ord-code','كود خصم (لو معاك)','')
+      + '<div style="font-size:13px;color:#8a6a5a;margin:12px 0 6px">تدفع إزاي؟</div>'
+      + '<div id="ord-pay">'
+      + payRow('vodafone','فودافون كاش', pay.vodafone)
+      + payRow('instapay','إنستاباي', pay.instapay)
+      + payRow('paypal','باي بال', pay.paypal)
+      + '</div>'
+      + '<div style="font-size:12px;color:#a08c80;margin-bottom:10px">بعد ما تبعت، كلّمنا على واتساب وابعت صورة التحويل.</div>'
+      + '<button id="ord-go" style="width:100%;background:#c0475f;color:#fff;border:0;border-radius:14px;padding:14px;font:600 15px system-ui">ابعت الطلب</button>'
+      + '<div id="ord-msg" style="font-size:13px;color:#b8385a;margin-top:10px;text-align:center"></div>';
+    ov.appendChild(box); document.body.appendChild(ov);
+    function paint(){
+      [].forEach.call(box.querySelectorAll('[data-pay]'), function(el){
+        var on = el.getAttribute('data-pay') === paySel;
+        el.style.borderColor = on ? '#c0475f' : '#eddcd8';
+        el.style.background = on ? '#fdeef1' : '#fff';
+      });
+    }
+    [].forEach.call(box.querySelectorAll('[data-pay]'), function(el){
+      el.addEventListener('click', function(e){
+        if(e.target && e.target.getAttribute('data-copy')) return;
+        paySel = el.getAttribute('data-pay'); paint();
+      });
+    });
+    [].forEach.call(box.querySelectorAll('[data-copy]'), function(b){
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        try { navigator.clipboard.writeText(b.getAttribute('data-copy')); b.textContent = 'اتنسخ'; setTimeout(function(){ b.textContent = 'انسخ'; }, 1500); } catch(err){}
+      });
+    });
+    function close(){ ov.remove(); }
+    document.getElementById('ord-x').onclick = close;
+    ov.onclick = function(e){ if(e.target === ov) close(); };
+    document.getElementById('ord-go').onclick = function(){
+      var name = document.getElementById('ord-name').value.trim();
+      var phone = document.getElementById('ord-phone').value.trim();
+      var msg = document.getElementById('ord-msg');
+      if(name.length < 2){ msg.textContent = 'اكتب اسمك'; return; }
+      if(phone.replace(/[^0-9]/g,'').length < 9){ msg.textContent = 'اكتب رقمك صح'; return; }
+      var btn = this; btn.disabled = true; btn.textContent = 'بيبعت…';
+      var o = { name: name, phone: phone, note: document.getElementById('ord-note').value.trim(),
+        code: document.getElementById('ord-code').value.trim().toUpperCase(),
+        design: G.occasion || '', occasion: G.occasion || '', to: G.to || '', from: G.from || '',
+        pay: paySel, sourceGid: GID, status: 'new', paid: false, createdAt: Date.now() };
+      fetch(DB + '/orders.json', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(o) })
+        .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(){
+          var payLabel = paySel === 'vodafone' ? 'فودافون كاش' : (paySel === 'instapay' ? 'إنستاباي' : 'باي بال');
+          var payVal = pay[paySel] || '';
+          var text = 'عايز أطلب هدية زي اللي شوفتها: ' + (G.to || '') + '\nاسمي: ' + name + '\nرقمي: ' + phone
+            + (o.note ? '\nالتفاصيل: ' + o.note : '') + (o.code ? '\nكود الخصم: ' + o.code : '')
+            + '\nهحول على ' + payLabel + (payVal ? (': ' + payVal) : '');
+          box.innerHTML = '<div style="text-align:center;padding:26px 8px"><div style="font-size:34px">✓</div>'
+            + '<b style="font-size:17px;display:block;margin:10px 0">طلبك وصل</b>'
+            + '<div style="font-size:14px;color:#8a6a5a">حوّل على ' + payLabel + (payVal ? (' — <span dir="ltr">' + esc(payVal) + '</span>') : '') + ' وابعتلنا صورة التحويل.</div>'
+            + (WA ? '<a href="https://wa.me/' + WA + '?text=' + encodeURIComponent(text) + '" target="_blank" style="display:block;margin-top:16px;background:#25D366;color:#fff;text-decoration:none;border-radius:14px;padding:13px;font:600 15px system-ui">ابعت صورة التحويل على واتساب</a>' : '')
+            + '<button id="ord-close" style="margin-top:12px;border:0;background:#f4e7e9;border-radius:12px;padding:11px 18px;font:600 14px system-ui">تمام</button></div>';
+          var cb = document.getElementById('ord-close'); if(cb) cb.onclick = close;
+        })
+        .catch(function(){ btn.disabled = false; btn.textContent = 'ابعت الطلب'; msg.textContent = 'مش عارف أبعت دلوقتي — جرّب تاني.'; });
+    };
+  }
+function devLabel(){ var ua = navigator.userAgent||''; var a = ua.match(/Android\s+([0-9.]+)/i);
+    var m = ua.match(/Android[^;]*;\s*([^;)]+)/i);
+    var model = m ? String(m[1]).replace(/\s*Build.*$/i,'').replace(/\bwv\b/i,'').trim() : '';
+    return (model || 'متصفح') + (a ? (' · أندرويد ' + a[1]) : ''); }
+    function count(kind){
+    try { fetch(DB + '/public/gifts/' + encodeURIComponent(GID) + '/stats/' + kind + '.json',
+      { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ t: Date.now(), d: devLabel() }) }).catch(function(){}); } catch(e){}
+  }
+  function load(){
+    if (!GID) return fail('اللينك ناقص.');
+    fetch(DB + '/public/gifts/' + encodeURIComponent(GID) + '.json')
+      .then(function(r){ return r.json(); })
+      .then(function(g){ if (!g) return fail('الهدية مش موجودة أو اتشالت.'); G = g; draw(); count('opens'); })
+      .catch(function(){ fail('مش عارف أفتح الهدية دلوقتي — جرّب تاني.'); });
+  }
+  load();
+})();
+</script></body></html>
